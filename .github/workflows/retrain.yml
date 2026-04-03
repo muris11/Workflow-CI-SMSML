@@ -23,14 +23,19 @@ jobs:
           pip install mlflow==2.19.0 pandas==2.2.3 numpy==2.2.2 scikit-learn==1.6.1 matplotlib==3.10.0
 
       - name: Run MLflow Project
+        working-directory: ./MLProject
         run: |
-          mlflow run ./MLProject                 -P data_path=namadataset_preprocessing/credit_scoring_preprocessing.csv                 -P target=target                 -P experiment_name="Workflow CI Credit Scoring"                 -P tracking_uri=file:./mlruns
+          python modelling.py \
+            --data_path namadataset_preprocessing/credit_scoring_preprocessing.csv \
+            --target target \
+            --experiment_name "Workflow CI Credit Scoring" \
+            --tracking_uri file:./mlruns
 
       - name: Upload MLruns artifact
         uses: actions/upload-artifact@v4
         with:
           name: mlruns
-          path: mlruns
+          path: MLProject/mlruns
 
       - name: Build Docker image with MLflow
         run: |
