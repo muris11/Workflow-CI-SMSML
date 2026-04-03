@@ -1,0 +1,12 @@
+name: smsml-credit-scoring
+
+conda_env: conda.yaml
+
+entry_points:
+  main:
+    parameters:
+      data_path: {type: str, default: "namadataset_preprocessing/credit_scoring_preprocessing.csv"}
+      target: {type: str, default: "target"}
+      experiment_name: {type: str, default: "Workflow CI Credit Scoring"}
+      tracking_uri: {type: str, default: "file:./mlruns"}
+    command: "python modelling.py --data_path {data_path} --target {target} --experiment_name '{experiment_name}' --tracking_uri {tracking_uri}"
